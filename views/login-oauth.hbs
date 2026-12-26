@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{basePath}}/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+  </head>
+</head>
+<body>
+    {{!-- Navigation links --}}
+    <nav>
+        <ul>
+            <li><a href="{{basePath}}/api-key?code={{code}}" style="font-weight: normal">Login with API key</a></li>
+            <li><a href="{{basePath}}/username?code={{code}}" style="font-weight: normal">Login with username</a></li>
+            <li><a href="{{basePath}}/oauth?code={{code}}" style="text-decoration: underline;">Login with OAuth</a></li>
+        </ul>
+    </nav>
+
+    {{!-- Body --}}
+    <div class="container mt-4">
+        <div class="card" style="max-width: 38em; background-color: rgb(33,33,33); margin: auto; border-radius: 30px;">
+            <div class="card-body">
+                <div style="margin: auto">
+                  <img src="{{basePath}}/immich-logo.svg" style="width: 150px; height: 150px; margin-bottom: 30px" class="rounded mx-auto d-block">
+                </div>
+
+                <h3 style="color: white; text-align: center; padding: 10px">Login to Immich Android TV</h3>
+
+                <p style="color: white; text-align: center">You will be redirected to your server's sign-in provider (OAuth). Your password is not entered here.</p>
+
+                <form method="POST" action="{{basePath}}/oauth/start">
+                    <div class="mb-3">
+                        <label for="name-lgn" class="form-label">Code</label>
+                        <input placeholder="11111" type="text" class="form-control immich-input" id="code-lgn" name="code" value="{{code}}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name-lgn" class="form-label">Host</label>
+                        <input value="{{hostValue host}}" placeholder="https://immich.com" type="text" class="form-control" name="host">
+                    </div>
+
+                    <button style="width: 100%; margin-top: 10px; background-color: rgb(172, 203, 250); border-radius: 15px; height: 40px" type="submit" class="btn">Login with OAuth</button>
+                </form>
+
+              {{#if message }}
+                <h6 class="alert alert-danger mt-4">{{message}}</h6>
+              {{/if}}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
