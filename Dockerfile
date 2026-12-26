@@ -6,7 +6,9 @@ WORKDIR /app
 
 COPY . ./
 
-RUN npm install
+# --package-lock=false: the committed lockfile resolves several tarballs to a
+# private Azure feed (401 without auth); install from the public registry instead.
+RUN npm install --package-lock=false
 
 EXPOSE 5000
 
